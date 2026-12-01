@@ -246,33 +246,39 @@ function priceNumber(num,type){
     if (price < 1000000) {
         const roll = Math.random() * 100;
         if (type === 1) {
-            if (roll < 5) { price = 1000000 + Math.random()*900000; reasons.push('Золотой (5%)'); }
-            else if (roll < 20) { price = 100000 + Math.random()*900000; reasons.push('Серебряный (15%)'); }
-            else if (roll < 45) { price = 10000 + Math.random()*90000; reasons.push('Бронзовый (25%)'); }
-            else if (roll < 70) { price = 1000 + Math.random()*9000; reasons.push('Красивое (25%)'); }
-            else { price = Math.max(150, Math.floor(Math.random()*850)); reasons.push('Обычный (30%)'); }
+            // 🏪 Ларёк 1к: почти всегда мелочь, но есть шанс сорвать куш
+            if (roll < 0.1) { price = 1000000 + Math.random()*9000000; reasons.push('💎 ДЖЕКПОТ (0.1%)'); }
+            else if (roll < 1) { price = 100000 + Math.random()*900000; reasons.push('Золотой (0.9%)'); }
+            else if (roll < 5) { price = 10000 + Math.random()*90000; reasons.push('Серебряный (4%)'); }
+            else if (roll < 15) { price = 2000 + Math.random()*8000; reasons.push('Бронзовый (10%)'); }
+            else if (roll < 45) { price = 1000 + Math.random()*1000; reasons.push('Красивое (30%)'); }
+            else { price = Math.max(100, Math.floor(Math.random()*900)); reasons.push('Обычный (55%)'); }
         } else if (type === 5) {
-            if (roll < 5) { price = 1000000 + Math.random()*900000; reasons.push('Золотой (5%)'); }
-            else if (roll < 25) { price = 100000 + Math.random()*900000; reasons.push('Серебряный (20%)'); }
-            else if (roll < 55) { price = 10000 + Math.random()*90000; reasons.push('Бронзовый (30%)'); }
-            else if (roll < 85) { price = 1000 + Math.random()*9000; reasons.push('Красивое (30%)'); }
-            else { price = Math.max(150, Math.floor(Math.random()*850)); reasons.push('Обычный (15%)'); }
+            // 🏬 Магазин 5к: умеренный риск, редкий крупный куш
+            if (roll < 1) { price = 1000000 + Math.random()*9000000; reasons.push('💎 ДЖЕКПОТ (1%)'); }
+            else if (roll < 4) { price = 100000 + Math.random()*900000; reasons.push('Золотой (3%)'); }
+            else if (roll < 15) { price = 10000 + Math.random()*90000; reasons.push('Серебряный (11%)'); }
+            else if (roll < 35) { price = 5000 + Math.random()*5000; reasons.push('Бронзовый (20%)'); }
+            else if (roll < 65) { price = 3000 + Math.random()*2000; reasons.push('Красивое (30%)'); }
+            else { price = Math.max(150, Math.floor(Math.random()*4850)); reasons.push('Обычный (35%)'); }
         } else if (type === 20) {
-            if (roll < 7) { price = 1000000 + Math.random()*900000; reasons.push('Золотой (7%)'); }
-            else if (roll < 32) { price = 100000 + Math.random()*900000; reasons.push('Серебряный (25%)'); }
-            else if (roll < 67) { price = 10000 + Math.random()*90000; reasons.push('Бронзовый (35%)'); }
-            else if (roll < 97) { price = 1000 + Math.random()*9000; reasons.push('Красивое (30%)'); }
-            else { price = Math.max(150, Math.floor(Math.random()*850)); reasons.push('Обычный (3%)'); }
+            // 💎 Ювелирный 20к: высокий шанс окупиться + крупный куш
+            if (roll < 2) { price = 1000000 + Math.random()*9000000; reasons.push('💎 ДЖЕКПОТ (2%)'); }
+            else if (roll < 7) { price = 100000 + Math.random()*900000; reasons.push('Золотой (5%)'); }
+            else if (roll < 25) { price = 10000 + Math.random()*90000; reasons.push('Серебряный (18%)'); }
+            else if (roll < 50) { price = 20000 + Math.random()*30000; reasons.push('Бронзовый (25%)'); }
+            else if (roll < 80) { price = 15000 + Math.random()*5000; reasons.push('Красивое (30%)'); }
+            else { price = Math.max(150, Math.floor(Math.random()*19850)); reasons.push('Обычный (20%)'); }
         }
     }
     const cat=category(price);
     let chance = 'Зависит от режима';
     if(cat==='БРИЛЛИАНТОВЫЙ') chance = '< 0.001%';
-    else if(cat==='ЗОЛОТОЙ') chance = type===20?'~7%':'~5%';
-    else if(cat==='СЕРЕБРЯНЫЙ') chance = type===1?'~15%':type===5?'~20%':'~25%';
-    else if(cat==='БРОНЗОВЫЙ') chance = type===1?'~25%':type===5?'~30%':'~35%';
-    else if(cat==='КРАСИВОЕ ОКОНЧАНИЕ') chance = type===1?'~25%':type===5?'~30%':'~30%';
-    else if(cat==='Обычный') chance = type===1?'~30%':type===5?'~15%':'~3%';
+    else if(cat==='ЗОЛОТОЙ') chance = type===20?'~5%':type===5?'~3%':'~1%';
+    else if(cat==='СЕРЕБРЯНЫЙ') chance = type===20?'~18%':type===5?'~11%':'~4%';
+    else if(cat==='БРОНЗОВЫЙ') chance = type===20?'~25%':type===5?'~20%':'~10%';
+    else if(cat==='КРАСИВОЕ ОКОНЧАНИЕ') chance = type===20?'~30%':type===5?'~30%':'~30%';
+    else if(cat==='Обычный') chance = type===20?'~20%':type===5?'~35%':'~55%';
     return {price, category: cat, chance, reasons};
 }
 
@@ -587,17 +593,20 @@ function playerHTML(){const p=profileView?.p;if(!p)return'<div class="empty-hint
 
 function infoHTML(){
     return `<div class="section"><h3>🎲 Шансы выпадения по режимам</h3>
-        <div class="small muted" style="margin-bottom:10px;">Топовые паттерны (Зеркальный, 4+ одинаковых) перебивают базовую рулетку.</div>
+        <div class="small muted" style="margin-bottom:10px;">Джекпот — редкий, но крупный. Ларёк — самый большой разброс.</div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:8px; font-weight:bold; font-size:13px; color:var(--muted);"><span>Редкость</span><span>1к</span><span>5к</span><span>20к</span></div>
+        <div class="row" style="font-size:13px; padding:6px 0;"><span style="color:var(--gold); font-weight:900;">🎰 ДЖЕКПОТ (1-10млн)</span><span>0.1%</span><span>1%</span><span>2%</span></div>
         <div class="row" style="font-size:13px; padding:6px 0;"><span class="rarity-diamond">💎 Бриллиант:</span><span>< 0.001%</span><span>< 0.001%</span><span>< 0.001%</span></div>
-        <div class="row" style="font-size:13px; padding:6px 0;"><span class="rarity-gold">🥇 Золото:</span><span>5%</span><span>5%</span><span style="color:var(--green)">7%</span></div>
-        <div class="row" style="font-size:13px; padding:6px 0;"><span class="rarity-silver">🥈 Серебро:</span><span>15%</span><span>20%</span><span style="color:var(--green)">25%</span></div>
-        <div class="row" style="font-size:13px; padding:6px 0;"><span class="rarity-bronze">🥉 Бронза:</span><span>25%</span><span>30%</span><span style="color:var(--green)">35%</span></div>
-        <div class="row" style="font-size:13px; padding:6px 0;"><span class="rarity-lucky">✨ Красивое:</span><span>25%</span><span>30%</span><span>30%</span></div>
-        <div class="row" style="font-size:13px; padding:6px 0;"><span class="rarity-common">📱 Обычный:</span><span>30%</span><span>15%</span><span>3%</span></div>
+        <div class="row" style="font-size:13px; padding:6px 0;"><span class="rarity-gold">🥇 Золото:</span><span>0.9%</span><span>3%</span><span style="color:var(--green)">5%</span></div>
+        <div class="row" style="font-size:13px; padding:6px 0;"><span class="rarity-silver">🥈 Серебро:</span><span>4%</span><span>11%</span><span style="color:var(--green)">18%</span></div>
+        <div class="row" style="font-size:13px; padding:6px 0;"><span class="rarity-bronze">🥉 Бронза:</span><span>10%</span><span>20%</span><span style="color:var(--green)">25%</span></div>
+        <div class="row" style="font-size:13px; padding:6px 0;"><span class="rarity-lucky">✨ Красивое:</span><span>30%</span><span>30%</span><span>30%</span></div>
+        <div class="row" style="font-size:13px; padding:6px 0;"><span class="rarity-common">📱 Обычный:</span><span style="color:var(--red)">55%</span><span>35%</span><span>20%</span></div>
     </div>
     <div class="section"><h3>Особенности</h3>
-        <div class="row"><span>Буст уровня:</span><span class="small muted" style="text-align:right">Каждые 10 уровней дается бонус и буст</span></div>
+        <div class="row"><span>Ларёк:</span><span class="small muted" style="text-align:right">Дешёвый «лотерейный билет». Часто в минус, но 1 из 1000 — джекпот 1–10 млн</span></div>
+        <div class="row"><span>Магазин:</span><span class="small muted" style="text-align:right">Золотая середина: 1 из 100 — джекпот, стабильная окупаемость</span></div>
+        <div class="row"><span>Ювелирный:</span><span class="small muted" style="text-align:right">Для охотников: 2% джекпот, мимо кассы редко</span></div>
     </div>`;
 }
 
